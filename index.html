@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Organize suas leituras, acompanhe seu progresso e guarde suas impressões sobre cada livro.">
+  <title>Minha Biblioteca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Minha Biblioteca">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>Minha Biblioteca</span>
+      </a>
+      <button class="button button-dark topbar-add" type="button" data-open-book-form>
+        <span aria-hidden="true">＋</span> Adicionar livro
+      </button>
+    </header>
+
+    <main>
+      <section class="library" aria-labelledby="library-title">
+        <h1 class="visually-hidden" id="library-title">Minha Biblioteca</h1>
+
+        <div class="summary" aria-label="Resumo das leituras">
+          <div class="summary-card">
+            <strong id="total-count">0</strong><span class="summary-label">Total</span>
+          </div>
+          <div class="summary-card">
+            <strong id="wishlist-count">0</strong><span class="summary-label">Quero ler</span>
+          </div>
+          <div class="summary-card">
+            <strong id="reading-count">0</strong><span class="summary-label">Lendo</span>
+          </div>
+          <div class="summary-card">
+            <strong id="read-count">0</strong><span class="summary-label">Lidos</span>
+          </div>
+        </div>
+
+        <div class="library-toolbar">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Pesquisar livros</span>
+            <input id="search-input" type="search" placeholder="Buscar por título ou autor..." autocomplete="off">
+          </label>
+          <label class="filter-box">
+            <span class="visually-hidden">Filtrar por status</span>
+            <select id="status-filter">
+              <option value="all">Todos os status</option>
+              <option value="want">Quero ler</option>
+              <option value="reading">Lendo</option>
+              <option value="read">Lido</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p id="empty-description">Nenhum livro adicionado ainda. Comece adicionando seu primeiro livro!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+    <form class="book-form" id="book-form">
+      <div class="dialog-heading">
+        <div>
+          <h2 id="dialog-title">Adicionar Livro</h2>
+        </div>
+        <button class="icon-button close-dialog" type="button" aria-label="Fechar formulário">×</button>
+      </div>
+      <input id="book-id" name="id" type="hidden">
+      <label class="form-field">
+        <span>Título <span class="required-mark">*</span></span>
+        <input id="book-title" name="title" type="text" maxlength="120" placeholder="Ex.: O nome do vento" required>
+      </label>
+      <label class="form-field">
+        <span>Autor <span class="required-mark">*</span></span>
+        <input id="book-author" name="author" type="text" maxlength="100" placeholder="Ex.: Patrick Rothfuss" required>
+      </label>
+      <label class="form-field">
+        <span>URL da imagem</span>
+        <input id="book-image" name="image" type="url" placeholder="https://exemplo.com/capa.jpg">
+      </label>
+      <label class="form-field">
+        <span>Status da leitura</span>
+        <select id="book-status" name="status">
+          <option value="want">Quero ler</option>
+          <option value="reading">Lendo</option>
+          <option value="read">Lido</option>
+        </select>
+      </label>
+      <fieldset class="rating-field">
+        <legend>Avaliação <span class="optional-note">(opcional)</span></legend>
+        <div class="rating-input" role="radiogroup" aria-label="Avaliação do livro">
+          <input type="radio" name="rating" id="rating-1" value="1"><label for="rating-1" aria-label="1 estrela">★</label>
+          <input type="radio" name="rating" id="rating-2" value="2"><label for="rating-2" aria-label="2 estrelas">★</label>
+          <input type="radio" name="rating" id="rating-3" value="3"><label for="rating-3" aria-label="3 estrelas">★</label>
+          <input type="radio" name="rating" id="rating-4" value="4"><label for="rating-4" aria-label="4 estrelas">★</label>
+          <input type="radio" name="rating" id="rating-5" value="5"><label for="rating-5" aria-label="5 estrelas">★</label>
+          <button class="clear-rating" type="button">Limpar</button>
+        </div>
+      </fieldset>
+      <label class="form-field">
+        <span>Comentário</span>
+        <textarea id="book-review" name="review" rows="3" maxlength="600" placeholder="Guarde aqui suas impressões sobre a leitura..."></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="button button-quiet cancel-dialog" type="button">Cancelar</button>
+        <button class="button button-primary" type="submit" id="submit-book">Adicionar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
