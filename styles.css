@@ -25,7 +25,6 @@
 }
 
 body {
-  zoom: 1.08;
   min-height: 100vh;
   margin: 0;
   background: var(--paper);
@@ -49,7 +48,7 @@ button {
 
 .page-shell {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1600px;
   margin: 0 auto;
   padding: 0 30px;
 }
@@ -248,7 +247,7 @@ button {
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 12px;
   align-items: stretch;
 }
