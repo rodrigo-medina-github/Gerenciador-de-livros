@@ -25,6 +25,7 @@
 }
 
 body {
+  zoom: 1.08;
   min-height: 100vh;
   margin: 0;
   background: var(--paper);
@@ -403,7 +404,7 @@ button {
   color: var(--ink);
   font-size: 10px;
   line-height: 14px;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 .book-action svg {
